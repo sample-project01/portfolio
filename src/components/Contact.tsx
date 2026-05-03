@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { convertOffsetToTimes, motion } from 'framer-motion';
 import { Mail, MapPin, Send, Github, Linkedin, Twitter, ArrowUpRight } from 'lucide-react';
 import SectionWrapper from './SectionWrapper';
 import SectionTitle from './SectionTitle';
@@ -42,12 +42,41 @@ export default function Contact() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setFormData({ name: '', email: '', message: '' });
+    try {
+      setLoading(true)
+      const response = await fetch("https://script.google.com/macros/s/AKfycbwi46yUWWZVmPSUmV2Tgw4YsxwPs0tj6fT0pOXUxkpDD6NoJrnzPefnmZb-ZQCC_pR-/exec", {
+        method: "POST",
+        body: new URLSearchParams(formData)
+      });
+      if (!response.ok) {
+        alert("Sumission is failed.try again")
+        throw new Error(`Request failed: ${response.status}`);
+      }
+      alert("✅ Thank you for your message! We will get back to you soon.");
+    } catch (error) {
+      console.error("Submission error:", error);
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.";
+
+      alert(`❌ ${message}`);
+
+    }
+    finally{
+      setLoading(false);
+      setFormData({
+        name:"",
+        email:"",
+        message:""
+      })
+    }
+
+
   };
 
   return (
@@ -71,7 +100,7 @@ export default function Contact() {
               Let's Connect
             </h3>
             <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-              I'm always interested in hearing about new projects, opportunities, 
+              I'm always interested in hearing about new projects, opportunities,
               or just having a chat about tech and design.
             </p>
           </div>
@@ -186,10 +215,10 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all duration-300 hover:-translate-y-0.5"
+                className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5  text-white font-semibold rounded-xl  hover:-translate-y-0.5 cursor-pointer ${loading? "bg-gray-400":"bg-linear-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600  shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30"}`}
               >
-                <Send size={16} />
-                Send Message
+                
+                {loading?"Sending" :` Send Message`} 
               </button>
 
               {submitted && (

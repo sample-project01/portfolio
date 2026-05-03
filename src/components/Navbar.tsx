@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import { Menu, X, Moon, Sun, ExternalLink, MessageCircle } from 'lucide-react';
 
 interface NavbarProps {
   isDark: boolean;
@@ -32,11 +32,10 @@ export default function Navbar({ isDark, toggleDark }: NavbarProps) {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
           ? 'glass shadow-lg shadow-slate-900/5 dark:shadow-slate-900/30'
           : 'bg-transparent'
-      }`}
+        }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -55,6 +54,22 @@ export default function Navbar({ isDark, toggleDark }: NavbarProps) {
                 {link.label}
               </a>
             ))}
+
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mx-3"
+            >
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 px-5 py-2 bg-linear-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <MessageCircle size={15}/>
+                Hire Me
+              </a>
+
+            </motion.div>
             <button
               onClick={toggleDark}
               className="ml-2 p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -105,6 +120,13 @@ export default function Navbar({ isDark, toggleDark }: NavbarProps) {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 px-5 py-2 bg-linear-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <MessageCircle size={15}/>
+                Hire Me
+              </a>
             </div>
           </motion.div>
         )}
