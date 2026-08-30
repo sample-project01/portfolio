@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, ExternalLink, Mail } from 'lucide-react';
+import { ExternalLink, Mail } from 'lucide-react';
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:py-24 bg-white dark:bg-slate-950 overflow-hidden"
     >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -21,30 +21,31 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="relative flex-shrink-0"
+            className="relative flex-shrink-0 mt-4 sm:mt-6 lg:mt-0"
           >
             <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72">
               <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary-400 to-accent-500 animate-pulse opacity-20 blur-xl" />
               <div className="relative w-full h-full rounded-full bg-gradient-to-br from-primary-400 to-accent-500 p-1">
                 <div className="w-full h-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex items-center justify-center">
-                  {/* <svg className="w-24 h-24 md:w-32 md:h-32 text-slate-400 dark:text-slate-600" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                  </svg> */}
-                  <img src='images/profile-pic.png'/>
+                  <img
+                    src="images/profile-pic.png"
+                    alt="Sarthak Upadhyay"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
               {/* Floating badges */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-2 -right-2 bg-white dark:bg-slate-800 shadow-lg rounded-xl px-3 py-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 border border-slate-100 dark:border-slate-700"
+                className="absolute -top-3 -right-2 sm:-top-2 sm:-right-2 z-10 bg-white dark:bg-slate-800 shadow-lg rounded-xl px-3 py-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 border border-slate-100 dark:border-slate-700 select-none whitespace-nowrap"
               >
                 💻 Developer
               </motion.div>
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-2 -left-4 bg-white dark:bg-slate-800 shadow-lg rounded-xl px-3 py-1.5 text-xs font-semibold text-accent-600 dark:text-accent-400 border border-slate-100 dark:border-slate-700"
+                className="absolute -bottom-3 -left-3 sm:-bottom-2 sm:-left-4 z-10 bg-white dark:bg-slate-800 shadow-lg rounded-xl px-3 py-1.5 text-xs font-semibold text-accent-600 dark:text-accent-400 border border-slate-100 dark:border-slate-700 select-none whitespace-nowrap"
               >
                 🎨 Designer
               </motion.div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Moon, Sun, ExternalLink, MessageCircle } from 'lucide-react';
+import { Menu, X, Moon, Sun, MessageCircle } from 'lucide-react';
 
 interface NavbarProps {
   isDark: boolean;

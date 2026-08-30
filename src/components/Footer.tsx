@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Mail, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/sarthakcode01', label: 'GitHub' },

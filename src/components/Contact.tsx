@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { convertOffsetToTimes, motion } from 'framer-motion';
-import { Mail, MapPin, Send, Github, Linkedin, Twitter, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Mail, MapPin, Github, Linkedin, ArrowUpRight } from 'lucide-react';
 import SectionWrapper from './SectionWrapper';
 import SectionTitle from './SectionTitle';
 
@@ -42,21 +42,22 @@ export default function Contact() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      setLoading(true)
+      setLoading(true);
       const response = await fetch("https://script.google.com/macros/s/AKfycbwi46yUWWZVmPSUmV2Tgw4YsxwPs0tj6fT0pOXUxkpDD6NoJrnzPefnmZb-ZQCC_pR-/exec", {
         method: "POST",
         body: new URLSearchParams(formData)
       });
       if (!response.ok) {
-        alert("Sumission is failed.try again")
+        alert("Sumission is failed.try again");
         throw new Error(`Request failed: ${response.status}`);
       }
-      alert("✅ Thank you for your message! We will get back to you soon.");
+      setSubmitted(true);
+      setTimeout(() => setSubmitted(false), 5000);
     } catch (error) {
       console.error("Submission error:", error);
       const message =
